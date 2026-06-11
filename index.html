@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pokédex — Dark Neumorphism</title>
+  <link rel="icon" href="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/25.png">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Orbitron:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/reset.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div id="app">
+
+    <!-- HEADER -->
+    <header class="header">
+      <div class="header-inner">
+        <div class="logo">
+          <span class="logo-icon">⚡</span>
+          <h1 class="logo-text">Pokédex</h1>
+          <span class="logo-sub">Dark Edition</span>
+        </div>
+        <div class="header-controls">
+          <div class="search-box">
+            <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>
+            </svg>
+            <input type="text" id="search-input" placeholder="Search Pokémon..." autocomplete="off">
+            <button id="search-clear" class="search-clear hidden" aria-label="Clear">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- FILTER BAR -->
+    <div class="filter-bar">
+      <div class="filter-bar-inner">
+        <div class="type-filters" id="type-filters">
+          <!-- Injected by JS -->
+        </div>
+        <div class="filter-right">
+          <select id="sort-select" class="sort-select">
+            <option value="id-asc"># — Ascendant</option>
+            <option value="id-desc"># — Descendant</option>
+            <option value="name-asc">A → Z</option>
+            <option value="name-desc">Z → A</option>
+            <option value="weight-asc">Poids ↑</option>
+            <option value="weight-desc">Poids ↓</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <!-- MAIN CONTENT -->
+    <main class="main">
+      <div class="pokemon-grid" id="pokemon-grid">
+        <!-- Injected by JS -->
+      </div>
+
+      <!-- LOADING -->
+      <div id="loader" class="loader hidden">
+        <div class="loader-pokeball">
+          <div class="loader-pokeball-top"></div>
+          <div class="loader-pokeball-center"></div>
+          <div class="loader-pokeball-bottom"></div>
+        </div>
+        <p class="loader-text">Loading...</p>
+      </div>
+
+      <!-- LOAD MORE -->
+      <div class="load-more-wrap" id="load-more-wrap">
+        <button id="load-more-btn" class="btn btn-glow">
+          <span>Load More</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>
+        </button>
+      </div>
+
+      <!-- EMPTY STATE -->
+      <div id="empty-state" class="empty-state hidden">
+        <div class="empty-icon">😢</div>
+        <h2>No Pokémon found</h2>
+        <p>Try a different search or filter.</p>
+        <button id="reset-filters-btn" class="btn btn-outline">Reset Filters</button>
+      </div>
+    </main>
+
+    <!-- DETAIL MODAL -->
+    <div id="detail-modal" class="modal hidden" role="dialog" aria-modal="true">
+      <div class="modal-backdrop" id="modal-backdrop"></div>
+      <div class="modal-card" id="modal-card">
+        <button class="modal-close" id="modal-close" aria-label="Close">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+        <div class="modal-content" id="modal-content">
+          <!-- Injected by JS -->
+        </div>
+      </div>
+    </div>
+
+    <!-- AUDIO PLAYER (hidden) -->
+    <audio id="cry-audio" preload="none"></audio>
+
+  </div>
+
+  <script src="js/api.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
